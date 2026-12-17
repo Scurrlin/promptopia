@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useSearchParams } from "next/navigation";
+import { useParams, useSearchParams } from "next/navigation";
 
 import Profile from "@components/Profile";
 
@@ -10,7 +10,8 @@ const capitalizeName = (string) => {
   return string.charAt(0).toUpperCase() + string.slice(1);
 };
 
-const UserProfile = ({ params }) => {
+const UserProfile = () => {
+  const { id } = useParams();
   const searchParams = useSearchParams();
   const userName = capitalizeName(searchParams.get("name"));
 
@@ -18,14 +19,14 @@ const UserProfile = ({ params }) => {
 
   useEffect(() => {
     const fetchPosts = async () => {
-      const response = await fetch(`/api/users/${params?.id}/posts`);
+      const response = await fetch(`/api/users/${id}/posts`);
       const data = await response.json();
 
       setUserPosts(data);
     };
 
-    if (params?.id) fetchPosts();
-  }, [params.id]);
+    if (id) fetchPosts();
+  }, [id]);
 
   return (
     <Profile
